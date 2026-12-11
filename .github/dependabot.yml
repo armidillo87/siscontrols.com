@@ -1,0 +1,19 @@
+# Rule 24: weekly upstream watch. PRs target staging, never main. Never auto-merge.
+# Every merged update still goes through the Upgrade Parity Gate before main.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+      time: "05:00"
+      timezone: America/Boise
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]

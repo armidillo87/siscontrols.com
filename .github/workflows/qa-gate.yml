@@ -21,11 +21,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.node-version'
           cache: 'npm'
 
       - name: Install Dependencies
         run: npm ci
+
+      - name: Fail on critical advisories (Rule 24)
+        run: npm audit --omit=dev --audit-level=critical
 
       - name: Run Code Linter (If Configured)
         run: npm run lint --if-present
